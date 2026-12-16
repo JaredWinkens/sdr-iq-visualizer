@@ -35,7 +35,7 @@ def test_row_for_device_with_position():
 
 def test_map_has_no_markers_without_a_position():
     fig = panel.build_map_figure([_record()])
-    assert len(fig.data) == 0
+    assert all(len(trace.lat) == 0 for trace in fig.data)
 
 
 def test_map_marks_aircraft_and_operator():

@@ -88,6 +88,10 @@ def build_map_figure(records) -> go.Figure:
         zoom = 14
     else:
         center, zoom = {"lat": 20.0, "lon": 0.0}, 1
+    if not fig.data:
+        # an empty map trace keeps the map frame drawn when nothing has a position
+        fig.add_trace(go.Scattermap(lat=[], lon=[], mode="markers",
+                                    showlegend=False, hoverinfo="skip"))
     fig.update_layout(
         map={"style": "open-street-map", "center": center, "zoom": zoom},
         margin={"l": 0, "r": 0, "t": 0, "b": 0}, height=380,
